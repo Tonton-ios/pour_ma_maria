@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Naïca 🌙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night-deep: #1a1625;
+  --night-mid: #2d1b3d;
+  --rose-gold: #e8b4bc;
+  --pale-gold: #f4d9a0;
+  --off-white: #f5f0eb;
+  --muted: #b8a9c9;
+  --glass: rgba(245, 240, 235, 0.06);
+  --glass-border: rgba(245, 240, 235, 0.12);
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Quicksand', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+/* ==========================================================================
+   OPTIMISATIONS RESPONSIVES POUR MOBILES (Écrans inférieurs à 768px)
+   ========================================================================== */
+@media screen and (max-width: 768px) {
+  :root {
+    /* Ajustement global des espacements pour les petits écrans */
+    --padding-mobile: 15px;
+  }
+
+  body {
+    font-size: 15px; /* Base légèrement plus petite pour mobile */
+    padding: var(--padding-mobile);
+  }
+
+  /* Ajustement de la typographie des titres */
+  h1, .hero-title {
+    font-size: 2rem !important;
+    line-height: 1.3 !important;
+  }
+
+  h2, .section-title {
+    font-size: 1.6rem !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* Conteneurs principaux */
+  .container, section, main {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 15px 10px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Adaptation de la galerie photo en grille adaptative */
+  .gallery-grid, .photos-grid, .grid-container {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)) !important;
+    gap: 12px !important;
+    padding: 5px !important;
+  }
+
+  /* Gestion des images de la galerie */
+  .gallery-item img, .photo-card img {
+    height: 150px !important; /* Hauteur fixe mieux adaptée sur mobile */
+    object-fit: cover !important;
+  }
+
+  /* Formulaires et entrées de texte (Évite le zoom automatique sur iOS) */
+  input[type="text"], 
+  input[type="password"], 
+  input[type="file"], 
+  textarea, 
+  select {
+    font-size: 16px !important; /* Force 16px pour bloquer le zoom forcé de Safari iOS */
+    width: 100% !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Boutons plus faciles à cliquer avec le pouce */
+  button, .btn, .submit-btn {
+    width: 100% !important; /* Les boutons prennent toute la largeur sur mobile */
+    padding: 14px 20px !important;
+    font-size: 16px !important;
+    min-height: 44px; /* Norme d'accessibilité mobile pour le tactile */
+  }
+
+  /* Flexbox horizontaux transformés en colonnes verticales */
+  .flex-row, .nav-links, .buttons-group, .admin-controls {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+
+  /* Section Souvenirs / Lettres ou cartes */
+  .card, .memory-box, .letter-container {
+    padding: 15px !important;
+    margin-bottom: 15px !important;
+    border-radius: 12px !important;
+  }
+
+  /* Liste d'administration des miniatures photos */
+  .admin-photos-list {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)) !important;
+    gap: 8px !important;
+  }
+  
+  .admin-photo-thumb img {
+    height: 80px !important;
+  }
+}
+
+/* Optimisation très petits écrans (Ex: iPhone SE, vieux téléphones < 360px) */
+@media screen and (max-width: 360px) {
+  h1, .hero-title {
+    font-size: 1.75rem !important;
+  }
+  
+  .gallery-grid, .photos-grid {
+    grid-template-columns: 1fr !important; /* Une seule colonne si l'écran est minuscule */
+  }
+}
+ 
+html, body {
+  background: linear-gradient(160deg, var(--night-deep) 0%, var(--night-mid) 55%, #251a35 100%);
+  color: var(--off-white);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+#stars {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===== NAVIGATION ===== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.2rem 5vw;
+  background: rgba(26, 22, 37, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--pale-gold);
+  letter-spacing: 0.05em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.02em;
+}
+
+.nav-btn:hover { color: var(--off-white); border-color: var(--glass-border); }
+
+.nav-btn.active {
+  color: var(--night-deep);
+  background: var(--rose-gold);
+  border-color: var(--rose-gold);
+}
+
+.nav-btn:focus-visible, .btn-primary:focus-visible, .close-btn:focus-visible, .quiz-option:focus-visible {
+  outline: 2px solid var(--pale-gold);
+  outline-offset: 2px;
+}
+
+/* ===== PAGES ===== */
+.page {
+  display: none;
+  position: relative;
+  z-index: 1;
+  min-height: calc(100vh - 80px);
+  padding: 4vh 6vw 8vh;
+  animation: fadeIn 0.6s ease;
+}
+
+.page.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--pale-gold);
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.page-subtitle em { color: var(--rose-gold); font-style: normal; font-weight: 600; }
+
+/* ===== HERO / ACCUEIL ===== */
+.hero {
+  text-align: center;
+  max-width: 640px;
+  margin: 6vh auto 0;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  color: var(--off-white);
+  background: linear-gradient(135deg, var(--rose-gold), var(--pale-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+}
+
+.hero-message {
+  font-size: 1.15rem;
+  color: var(--off-white);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  min-height: 3.4em;
+  font-weight: 500;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--rose-gold), var(--pale-gold));
+  color: var(--night-deep);
+  border: none;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.9rem 2.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 24px rgba(232, 180, 188, 0.25);
+}
+
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(232, 180, 188, 0.35); }
+
+/* ===== LETTRE D'AMOUR ===== */
+.letter {
+  max-width: 600px;
+  margin: 3rem auto 0;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 3rem 2.5rem;
+  position: relative;
+  backdrop-filter: blur(8px);
+  animation: letterIn 0.5s ease;
+}
+
+@keyframes letterIn {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.letter-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.9;
+  color: var(--off-white);
+  white-space: pre-line;
+}
+
+.letter-sign {
+  text-align: right;
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  color: var(--rose-gold);
+  font-size: 1.1rem;
+}
+
+.close-btn {
+  position: absolute;
+  top: 1rem; right: 1.2rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.close-btn:hover { color: var(--rose-gold); }
+
+/* ===== GALERIE ===== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.gallery-item {
+  aspect-ratio: 4/5;
+  border-radius: 16px;
+  border: 2px dashed var(--glass-border);
+  background: var(--glass);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  text-align: center;
+  padding: 1rem;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.gallery-item:hover { transform: translateY(-6px); border-color: var(--rose-gold); }
+
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+
+.gallery-item .icon { font-size: 1.8rem; }
+.gallery-item .caption { font-family: var(--font-display); font-style: italic; color: var(--rose-gold); font-size: 1rem; }
+.gallery-item .hint { font-size: 0.75rem; color: var(--muted); }
+
+/* ===== QUIZ ===== */
+#quiz-container {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.quiz-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 2.2rem;
+  backdrop-filter: blur(8px);
+}
+
+.quiz-progress {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  letter-spacing: 0.05em;
+}
+
+.quiz-question {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--off-white);
+  margin-bottom: 1.5rem;
+  line-height: 1.4;
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: rgba(245, 240, 235, 0.04);
+  border: 1px solid var(--glass-border);
+  color: var(--off-white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 12px;
+  margin-bottom: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quiz-option:hover { border-color: var(--rose-gold); background: rgba(232, 180, 188, 0.08); }
+.quiz-option.correct { border-color: #8fd19e; background: rgba(143, 209, 158, 0.15); }
+.quiz-option.wrong { border-color: #e07a7a; background: rgba(224, 122, 122, 0.15); }
+
+.quiz-result {
+  text-align: center;
+}
+
+.quiz-result-emoji { font-size: 3rem; margin-bottom: 1rem; }
+
+.quiz-result-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--pale-gold);
+  margin-bottom: 0.8rem;
+}
+
+.quiz-result-text { color: var(--muted); margin-bottom: 1.5rem; line-height: 1.6; }
+
+/* ===== COMPTEUR ===== */
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto 2.5rem;
+}
+
+.counter-box {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1.5rem 0.5rem;
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.counter-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 700;
+  color: var(--rose-gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.counter-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.3rem;
+}
+
+.anniversary-banner {
+  max-width: 600px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, var(--rose-gold), var(--pale-gold));
+  color: var(--night-deep);
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 1.2rem;
+  border-radius: 14px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+/* ===== TOAST NOTIFICATION ===== */
+.notif-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  max-width: 320px;
+  background: rgba(45, 27, 61, 0.95);
+  border: 1px solid var(--rose-gold);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  color: var(--off-white);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  z-index: 200;
+  transform: translateX(120%);
+  transition: transform 0.4s ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.notif-toast.show { transform: translateX(0); }
+
+/* ===== GATES (entrée, mot de passe, lettre intro) ===== */
+.gate {
+  display: none;
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 6vh 6vw;
+}
+
+.gate.active { display: flex; animation: gateFadeIn 0.7s ease; }
+
+@keyframes gateFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gate.leaving {
+  animation: gateFadeOut 0.6s ease forwards;
+}
+
+@keyframes gateFadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.97); }
+}
+
+.entry-content {
+  text-align: center;
+  max-width: 520px;
+}
+
+.entry-icon {
+  display: inline-block;
+  font-size: 2.4rem;
+  color: var(--pale-gold);
+  margin-bottom: 1.2rem;
+  animation: floatIcon 3.5s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(8deg); }
+}
+
+.entry-eyebrow {
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+  opacity: 0;
+  animation: riseIn 0.8s ease 0.2s forwards;
+}
+
+.entry-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  background: linear-gradient(135deg, var(--rose-gold), var(--pale-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: riseIn 0.9s ease 0.45s forwards;
+}
+
+#entry-open-btn {
+  opacity: 0;
+  animation: riseIn 0.9s ease 0.8s forwards;
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.password-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+  color: var(--off-white);
+  margin: 1rem 0 0.5rem;
+  line-height: 1.4;
+}
+
+.password-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 1.8rem;
+}
+
+.password-input {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto 1rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--off-white);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.4em;
+  text-align: center;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+
+.password-input:focus { border-color: var(--rose-gold); }
+
+.password-input.shake { animation: shake 0.4s ease; border-color: #e07a7a; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+.password-error {
+  color: #e8a0a0;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+
+/* ===== LETTRE D'INTRODUCTION ===== */
+.intro-content {
+  max-width: 680px;
+  width: 100%;
+  text-align: center;
+}
+
+.intro-eyebrow {
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: var(--pale-gold);
+  margin-bottom: 2rem;
+}
+
+.intro-letter {
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  line-height: 2;
+  color: var(--off-white);
+}
+
+.intro-letter .intro-para {
+  margin-bottom: 1.3rem;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: riseIn 0.9s ease forwards;
+}
+
+.intro-next-btn {
+  margin-top: 2.5rem;
+  opacity: 0;
+  animation: riseIn 0.8s ease forwards;
+}
+
+@media (max-width: 640px) {
+  .gate { padding: 5vh 6vw; }
+  .intro-letter { font-size: 1rem; line-height: 1.85; }
+}
+
+/* ===== CANVAS PARTICULES (pétales/cœurs) ===== */
+#particles {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ===== BOUTON MUSIQUE ===== */
+.music-toggle {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--muted);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.music-toggle:hover { border-color: var(--rose-gold); color: var(--rose-gold); }
+
+.music-toggle.playing {
+  color: var(--night-deep);
+  background: linear-gradient(135deg, var(--rose-gold), var(--pale-gold));
+  border-color: transparent;
+}
+
+.music-toggle.playing .music-icon { animation: musicPulse 1.2s ease-in-out infinite; }
+
+@keyframes musicPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+/* ===== BOUTON SECONDAIRE ===== */
+.btn-secondary {
+  background: transparent;
+  color: var(--rose-gold);
+  border: 1px solid var(--glass-border);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.75rem 1.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-secondary:hover { border-color: var(--rose-gold); background: rgba(232, 180, 188, 0.08); }
+
+/* ===== RAISONS DE T'AIMER (cartes à retourner) ===== */
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.reason-card {
+  aspect-ratio: 1 / 1.05;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.reason-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.reason-card.flipped .reason-card-inner { transform: rotateY(180deg); }
+
+.reason-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.1rem;
+  border: 1px solid var(--glass-border);
+}
+
+.reason-front {
+  background: var(--glass);
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.reason-front .reason-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--pale-gold);
+  font-size: 1.4rem;
+}
+
+.reason-front .reason-heart { font-size: 1.5rem; opacity: 0.7; }
+
+.reason-back {
+  background: linear-gradient(150deg, rgba(232,180,188,0.18), rgba(244,217,160,0.12));
+  transform: rotateY(180deg);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: var(--off-white);
+}
+
+.reason-card.locked { cursor: not-allowed; }
+
+.reason-card.locked .reason-front {
+  background: rgba(245, 240, 235, 0.03);
+  border-color: rgba(245, 240, 235, 0.06);
+  opacity: 0.5;
+}
+
+.reason-card.locked .reason-front .reason-num,
+.reason-card.locked .reason-front .reason-heart { color: var(--muted); opacity: 0.6; }
+
+.reason-card.today .reason-front {
+  border-color: var(--pale-gold);
+  box-shadow: 0 0 0 2px rgba(244, 217, 160, 0.25);
+}
+
+.reason-card.today .reason-front .reason-num { color: var(--pale-gold); }
+
+/* ===== CALENDRIER : VUE DES MOIS ===== */
+.months-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.month-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.month-card:hover { transform: translateY(-4px); border-color: var(--rose-gold); }
+
+.month-card.month-active { border-color: var(--pale-gold); box-shadow: 0 0 0 2px rgba(244, 217, 160, 0.2); }
+
+.month-card .month-name {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--off-white);
+  margin-bottom: 0.4rem;
+}
+
+.month-card .month-progress {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  display: block;
+  transition: color 0.2s ease;
+}
+
+.back-btn:hover { color: var(--rose-gold); }
+
+/* ===== ADMIN ===== */
+.admin-lock-box {
+  max-width: 360px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.admin-password-input { letter-spacing: 0.1em; font-size: 1.1rem; }
+
+.admin-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.admin-tab {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.admin-tab.active {
+  color: var(--night-deep);
+  background: var(--rose-gold);
+  border-color: var(--rose-gold);
+}
+
+.admin-section { display: none; max-width: 640px; margin: 0 auto; }
+.admin-section.active { display: block; }
+
+.admin-row { margin-bottom: 1.2rem; }
+
+.admin-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.03em;
+}
+
+.admin-select, .admin-text-input {
+  width: 100%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--off-white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  outline: none;
+}
+
+.admin-select:focus, .admin-text-input:focus { border-color: var(--rose-gold); }
+
+input[type="file"] {
+  width: 100%;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.admin-days-list {
+  max-height: 480px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-right: 0.4rem;
+}
+
+.admin-day-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+}
+
+.admin-day-num {
+  font-family: var(--font-display);
+  color: var(--pale-gold);
+  font-size: 0.95rem;
+  width: 2rem;
+  flex-shrink: 0;
+}
+
+.admin-day-text {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--off-white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  border-bottom: 1px solid transparent;
+  padding: 0.2rem 0;
+}
+
+.admin-day-text:focus { border-bottom-color: var(--rose-gold); }
+
+.admin-status {
+  text-align: center;
+  color: var(--rose-gold);
+  font-size: 0.88rem;
+  margin-top: 0.8rem;
+}
+
+.admin-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.admin-photos-list {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.8rem;
+}
+
+.admin-photo-thumb {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+}
+
+.admin-photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.admin-photo-delete {
+  position: absolute;
+  top: 4px; right: 4px;
+  background: rgba(26,22,37,0.85);
+  border: none;
+  color: var(--off-white);
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.admin-logout {
+  display: block;
+  margin: 2.5rem auto 0;
+}
+
+#admin-trigger { cursor: default; user-select: none; }
+
+
+/* ===== TIMELINE ===== */
+.timeline {
+  max-width: 700px;
+  margin: 0 auto;
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--rose-gold), var(--pale-gold));
+  opacity: 0.4;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 2.2rem;
+}
+
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -2rem;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--rose-gold);
+  box-shadow: 0 0 0 4px rgba(232, 180, 188, 0.15);
+}
+
+.timeline-date {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--pale-gold);
+  font-size: 0.95rem;
+  margin-bottom: 0.3rem;
+}
+
+.timeline-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.3rem;
+}
+
+.timeline-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+
+/* ===== JOURNAL ===== */
+.journal-container {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.journal-input {
+  width: 100%;
+  min-height: 120px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--off-white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 1rem;
+  border-radius: 14px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.25s ease;
+  margin-bottom: 1rem;
+}
+
+.journal-input:focus { border-color: var(--rose-gold); }
+
+.journal-status {
+  text-align: center;
+  color: var(--rose-gold);
+  font-size: 0.9rem;
+  margin-top: 0.8rem;
+}
+
+.journal-list {
+  margin-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.journal-entry {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 1rem 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.journal-entry-date {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.journal-empty {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 1.5rem 0;
+}
+
+/* ===== SURPRISE DU JOUR ===== */
+.surprise-container {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.surprise-box {
+  background: var(--glass);
+  border: 2px dashed var(--glass-border);
+  border-radius: 20px;
+  padding: 3rem 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.surprise-box:hover { border-color: var(--rose-gold); transform: translateY(-4px); }
+
+.surprise-box-icon {
+  display: block;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+.surprise-box-text { color: var(--muted); font-size: 0.95rem; }
+
+.surprise-result {
+  background: linear-gradient(150deg, rgba(232,180,188,0.15), rgba(244,217,160,0.1));
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 2.2rem;
+  margin-bottom: 1.5rem;
+  animation: letterIn 0.5s ease;
+}
+
+.surprise-result-emoji { font-size: 2.4rem; margin-bottom: 0.8rem; }
+
+.surprise-result-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: var(--off-white);
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<canvas id="particles"></canvas>
+
+<!-- ============ ÉTAPE 1 : PAGE D'ENTRÉE ============ -->
+<section id="gate-entry" class="gate active">
+  <div class="entry-content">
+    <span class="entry-icon">✦</span>
+    <p class="entry-eyebrow">Un petit quelque chose</p>
+    <h1 class="entry-title">Pour toi, Naïca</h1>
+    <button class="btn-primary" id="entry-open-btn">Ouvrir ✦</button>
+  </div>
+</section>
+
+<!-- ============ ÉTAPE 2 : MOT DE PASSE ============ -->
+<section id="gate-password" class="gate">
+  <div class="entry-content">
+    <span class="entry-icon">🔒</span>
+    <p class="entry-eyebrow">Pour entrer, utilise notre date Ma Naïelie </p>
+    <h2 class="password-title"> le jour où tout a basculé.</h2>
+    <p class="password-hint">Format JJMMAA, sans espace ni tiret</p>
+    <input type="text" id="password-input" class="password-input" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off">
+    <p class="password-error" id="password-error" hidden>Ce n'est pas tout à fait ça... essaie encore 💭</p>
+    <button class="btn-primary" id="password-submit">Valider</button>
+  </div>
+</section>
+
+<!-- ============ ÉTAPE 3 : LETTRE D'INTRODUCTION ============ -->
+<section id="gate-intro" class="gate">
+  <div class="intro-content">
+    <p class="intro-eyebrow">Avant toute chose...</p>
+    <h2 class="intro-title">Pourquoi ce petit projet</h2>
+    <div class="intro-letter" id="intro-letter"></div>
+    <button class="btn-primary intro-next-btn" id="intro-next-btn" hidden>Suivant ✦</button>
+  </div>
+</section>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="nav" id="main-nav" hidden>
+  <span class="nav-logo" id="admin-trigger" title="">E ✦ N</span>
+  <div class="nav-links">
+    <button class="nav-btn active" data-page="home">Accueil</button>
+    <button class="nav-btn" data-page="reasons">Raisons</button>
+    <button class="nav-btn" data-page="timeline">Frise</button>
+    <button class="nav-btn" data-page="surprise">Surprise</button>
+    <button class="nav-btn" data-page="counter">Notre temps</button>
+  </div>
+  <button class="music-toggle" id="music-toggle" aria-label="Activer la musique" title="Musique d'ambiance">
+    <span class="music-icon">♪</span>
+  </button>
+</nav>
+
+<!-- ============ PAGE: ACCUEIL / DÉCLARATION ============ -->
+<main id="page-home" class="page">
+  <div class="hero">
+    <p class="eyebrow">Pour toi,</p>
+    <h1 class="hero-title">Naïca</h1>
+    <p class="hero-message" id="daily-message">Chargement de ton message du jour...</p>
+    <button class="btn-primary" id="reveal-btn">Lire ma déclaration ✦</button>
+  </div>
+
+  <div class="letter" id="love-letter" hidden>
+    <button class="close-btn" id="close-letter">✕</button>
+    <p class="letter-text" id="letter-content"></p>
+    <p class="letter-sign">— Ernston</p>
+  </div>
+</main>
+
+<!-- ============ PAGE: RAISONS DE T'AIMER (CALENDRIER) ============ -->
+<section id="page-reasons" class="page">
+  <div id="reasons-months-view">
+    <h2 class="page-title">365 raisons de t'aimer</h2>
+    <p class="page-subtitle">Choisis un mois, puis ouvre la raison du jour</p>
+    <div class="months-grid" id="months-grid"></div>
+  </div>
+
+  <div id="reasons-days-view" hidden>
+    <button class="back-btn" id="back-to-months">← Tous les mois</button>
+    <h2 class="page-title" id="days-view-title">Mois</h2>
+    <p class="page-subtitle">Touche le jour d'aujourd'hui (ou un jour déjà passé) pour révéler sa raison</p>
+    <div class="reasons-grid" id="reasons-grid"></div>
+  </div>
+</section>
+
+<!-- ============ PAGE: TIMELINE ============ -->
+<section id="page-timeline" class="page">
+  <h2 class="page-title">Notre frise du temps</h2>
+  <p class="page-subtitle">Les moments qui ont compté</p>
+  <div class="timeline" id="timeline-container"></div>
+</section>
+
+
+<!-- ============ PAGE: SURPRISE DU JOUR ============ -->
+<section id="page-surprise" class="page">
+  <h2 class="page-title">La surprise du jour</h2>
+  <p class="page-subtitle">Un petit tirage au sort, juste pour toi</p>
+  <div class="surprise-container">
+    <div class="surprise-box" id="surprise-box">
+      <span class="surprise-box-icon">🎁</span>
+      <p class="surprise-box-text">Appuie pour ouvrir</p>
+    </div>
+    <div class="surprise-result" id="surprise-result" hidden></div>
+    <button class="btn-secondary" id="surprise-again" hidden>Tirer une autre surprise</button>
+  </div>
+</section>
+
+<!-- ============ PAGE: COMPTEUR ============ -->
+<section id="page-counter" class="page">
+  <h2 class="page-title">Notre histoire, en secondes</h2>
+  <p class="page-subtitle">Depuis le 30 mai 2026</p>
+
+  <div class="counter-grid">
+    <div class="counter-box"><span class="counter-num" id="c-years">0</span><span class="counter-label">années</span></div>
+    <div class="counter-box"><span class="counter-num" id="c-months">0</span><span class="counter-label">mois</span></div>
+    <div class="counter-box"><span class="counter-num" id="c-days">0</span><span class="counter-label">jours</span></div>
+    <div class="counter-box"><span class="counter-num" id="c-hours">0</span><span class="counter-label">heures</span></div>
+    <div class="counter-box"><span class="counter-num" id="c-mins">0</span><span class="counter-label">minutes</span></div>
+    <div class="counter-box"><span class="counter-num" id="c-secs">0</span><span class="counter-label">secondes</span></div>
+  </div>
+
+  <div class="anniversary-banner" id="anniversary-banner" hidden>
+    🎉 Aujourd'hui c'est notre anniversaire de couple mensuel ! 🎉
+  </div>
+</section>
+
+<!-- ============ PAGE: ADMIN (cachée, bouton discret) ============ -->
+<section id="page-admin" class="page">
+  <div id="admin-lock">
+    <h2 class="page-title">Accès admin</h2>
+    <p class="page-subtitle">Réservé à Ernston</p>
+    <div class="admin-lock-box">
+      <input type="password" id="admin-password-input" class="password-input admin-password-input" placeholder="Mot de passe" autocomplete="off">
+      <button class="btn-primary" id="admin-password-submit">Entrer</button>
+      <p class="password-error" id="admin-password-error" hidden>Mot de passe incorrect.</p>
+    </div>
+  </div>
+
+  <div id="admin-panel" hidden>
+    <h2 class="page-title">Panneau admin</h2>
+    <p class="page-subtitle">Gère les raisons, les photos et le contenu du site</p>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-admin-tab="reasons-admin">Raisons du calendrier</button>
+      <button class="admin-tab" data-admin-tab="gallery-admin">Photos souvenirs</button>
+    </div>
+
+    <!-- Onglet gestion des raisons -->
+    <div class="admin-section active" id="reasons-admin">
+      <div class="admin-row">
+        <label class="admin-label">Mois</label>
+        <select id="admin-month-select" class="admin-select"></select>
+      </div>
+      <div id="admin-days-list" class="admin-days-list"></div>
+    </div>
+
+    <!-- Onglet gestion des photos -->
+    <div class="admin-section" id="gallery-admin">
+      <p class="admin-hint">Ajoute une photo : elle apparaîtra automatiquement dans "Souvenirs" pour vous deux.</p>
+      <div class="admin-row">
+        <label class="admin-label">Légende de la photo</label>
+        <input type="text" id="admin-photo-caption" class="admin-text-input" placeholder="Ex: Notre première sortie">
+      </div>
+      <div class="admin-row">
+        <label class="admin-label">Fichier image</label>
+        <input type="file" id="admin-photo-file" accept="image/*">
+      </div>
+      <button class="btn-primary" id="admin-photo-submit">Ajouter cette photo</button>
+      <p class="admin-status" id="admin-photo-status" hidden></p>
+
+      <div class="admin-photos-list" id="admin-photos-list"></div>
+    </div>
+
+    <button class="btn-secondary admin-logout" id="admin-logout">Se déconnecter de l'admin</button>
+  </div>
+</section>
+
+<!-- ============ MODAL NOTIFICATION ============ -->
+<div class="notif-toast" id="notif-toast"></div>
+
+
+<script>
+
+
+
+/* ============================================================
+   0) PARCOURS D'ENTRÉE — page d'accueil, mot de passe, lettre intro
+   ============================================================ */
+const CORRECT_PASSWORD = "300526";
+
+const gateEntry = document.getElementById('gate-entry');
+const gatePassword = document.getElementById('gate-password');
+const gateIntro = document.getElementById('gate-intro');
+const mainNav = document.getElementById('main-nav');
+const pageHome = document.getElementById('page-home');
+
+function switchGate(fromGate, toGate) {
+  fromGate.classList.add('leaving');
+  setTimeout(() => {
+    fromGate.classList.remove('active', 'leaving');
+    toGate.classList.add('active');
+  }, 580);
+}
+
+// --- Étape 1 → 2 : bouton "Ouvrir" ---
+document.getElementById('entry-open-btn').addEventListener('click', () => {
+  switchGate(gateEntry, gatePassword);
+  setTimeout(() => document.getElementById('password-input').focus(), 650);
+});
+
+// --- Étape 2 : validation du mot de passe ---
+const passwordInput = document.getElementById('password-input');
+const passwordError = document.getElementById('password-error');
+
+function checkPassword() {
+  const value = passwordInput.value.trim();
+  if (value === CORRECT_PASSWORD) {
+    passwordError.hidden = true;
+    switchGate(gatePassword, gateIntro);
+    setTimeout(startIntroLetter, 650);
+  } else {
+    passwordError.hidden = false;
+    passwordInput.classList.add('shake');
+    setTimeout(() => passwordInput.classList.remove('shake'), 400);
+  }
+}
+
+document.getElementById('password-submit').addEventListener('click', checkPassword);
+passwordInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') checkPassword();
+});
+passwordInput.addEventListener('input', () => {
+  passwordInput.value = passwordInput.value.replace(/[^0-9]/g, '');
+});
+
+// --- Étape 3 : lettre d'introduction, paragraphes animés un par un ---
+const introParagraphs = [
+  `Naïca,`,
+  `Si tu lis ces mots, c'est que tu as déjà le MDP, et ça me fait sourire de savoir que tu la portes en mémoire comme moi.`,
+  `J'ai voulu créer ce petit espace pour une raison simple : je n'ai jamais été quelqu'un qui exprime tout facilement à voix haute, mais j'avais besoin que tu saches, noir sur blanc, à quel point tu comptes pour moi.`,
+  `Ce n'est pas un cadeau qui s'achète, ni quelque chose de grandiose. C'est juste du temps que j'ai pris, pixel par pixel, ligne de code après ligne de code, pour te dire ce que je ressens depuis qu'on est ensemble.`,
+  `Depuis le 30 mai 2026, chaque mois qui passe me rappelle à quel point j'ai de la chance de t'avoir. Tu rends les journées ordinaires plus belles, et les journées compliquées plus supportables.`,
+  `Ce site va évoluer avec nous : il y aura nos souvenirs, des petits jeux sur notre couple, et un compteur qui n'arrêtera jamais de tourner pour rappeler combien de temps on a déjà construit ensemble.`,
+  `Mais avant d'aller plus loin, je voulais juste que tu lises ça, calmement, et que tu saches : ce que je ressens pour toi est sincère, simple, et grandit chaque jour.`,
+  `Merci d'être toi. Merci d'être avec moi.`,
+  `— Ernston`
+];
+
+let introStarted = false;
+
+function startIntroLetter() {
+  if (introStarted) return;
+  introStarted = true;
+
+  const introLetterEl = document.getElementById('intro-letter');
+  const nextBtn = document.getElementById('intro-next-btn');
+  introLetterEl.innerHTML = '';
+
+  introParagraphs.forEach((text, i) => {
+    const p = document.createElement('p');
+    p.className = 'intro-para';
+    p.textContent = text;
+    p.style.animationDelay = `${i * 0.55}s`;
+    introLetterEl.appendChild(p);
+  });
+
+  const totalDelay = introParagraphs.length * 550 + 600;
+  setTimeout(() => {
+    nextBtn.hidden = false;
+    nextBtn.style.animationDelay = '0s';
+  }, totalDelay);
+}
+
+// --- Étape 4 : bouton "Suivant" → entrer dans le site principal ---
+document.getElementById('intro-next-btn').addEventListener('click', () => {
+  gateIntro.classList.add('leaving');
+  setTimeout(() => {
+    gateIntro.classList.remove('active', 'leaving');
+    mainNav.hidden = false;
+    pageHome.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, 580);
+});
+
+/* ============================================================
+   JS du site principal (inchangé ci-dessous)
+   ============================================================ */
+const COUPLE_START = new Date(2026, 4, 30, 0, 0, 0); // 30 mai 2026 (mois = 4 car JS compte de 0 à 11)
+const HER_NAME = "Naïca";
+const HIS_NAME = "Ernston";
+
+/* ============================================================
+   1) FOND ÉTOILÉ ANIMÉ
+   ============================================================ */
+(function initStars() {
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+  let stars = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const count = Math.floor((canvas.width * canvas.height) / 9000);
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.4 + 0.3,
+      phase: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.015 + 0.005
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const time = Date.now() * 0.001;
+    stars.forEach(s => {
+      const twinkle = 0.5 + 0.5 * Math.sin(time * s.speed * 20 + s.phase);
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(245, 240, 235, ${0.2 + twinkle * 0.6})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+
+/* ============================================================
+   2) NAVIGATION ENTRE PAGES
+   ============================================================ */
+const navButtons = document.querySelectorAll('.nav-btn');
+const pages = document.querySelectorAll('.page');
+
+navButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    navButtons.forEach(b => b.classList.remove('active'));
+    pages.forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('page-' + btn.dataset.page).classList.add('active');
+  });
+});
+
+/* ============================================================
+   3) MESSAGE DU JOUR — change chaque jour automatiquement
+   ============================================================ */
+const dailyMessages = [
+  `Bonjour mon ${HER_NAME} 🌙 Aujourd'hui encore, tu es la première pensée de ma journée.`,
+  `Chaque jour avec toi est une nouvelle raison de sourire, ${HER_NAME}.`,
+  `Je ne sais pas ce que je ferais sans ton rire dans mes journées.`,
+  `Tu es mon endroit préféré, où que je sois.`,
+  `Aujourd'hui, j'ai juste envie de te dire que je t'aime, sans raison particulière.`,
+  `${HER_NAME}, tu rends même les jours gris plus doux.`,
+  `Penser à toi est devenu mon réflexe préféré.`,
+  `Tu es la preuve que la vie peut être douce.`,
+  `Si je pouvais t'offrir une chose aujourd'hui, ce serait du temps, juste pour nous.`,
+  `Merci d'exister, merci d'être toi.`,
+  `Chaque "bonjour" que je t'envoie cache un "je t'aime".`,
+  `Tu es mon battement de cœur préféré.`,
+  `Avec toi, même les silences sont confortables.`,
+  `Je t'aime un peu plus chaque jour, et pourtant je croyais déjà t'aimer au maximum hier.`
+];
+
+function getDailyMessage() {
+  const today = new Date();
+  const dayIndex = Math.floor(
+    (today - new Date(today.getFullYear(), 0, 0)) / 86400000
+  );
+  return dailyMessages[dayIndex % dailyMessages.length];
+}
+
+document.getElementById('daily-message').textContent = getDailyMessage();
+
+/* ============================================================
+   4) LETTRE D'AMOUR (déclaration)
+   ============================================================ */
+const loveLetterText = `Ma chère ${HER_NAME},
+
+Depuis le 30 mai 2026, ma vie a une couleur de plus.
+
+Tu es devenue ce petit miracle du quotidien : celle qui me fait rire sans effort, celle à qui je pense avant de m'endormir, celle pour qui j'ai voulu construire ce petit site juste pour te dire, simplement : je t'aime.
+
+Pas un amour parfait ni sans défaut, mais un amour vrai, qui grandit jour après jour avec toi.
+
+Merci d'être ma personne.
+
+Je t'aime, ${HER_NAME}.`;
+
+const revealBtn = document.getElementById('reveal-btn');
+const loveLetter = document.getElementById('love-letter');
+const letterContent = document.getElementById('letter-content');
+const closeLetterBtn = document.getElementById('close-letter');
+
+revealBtn.addEventListener('click', () => {
+  letterContent.textContent = loveLetterText;
+  loveLetter.hidden = false;
+  revealBtn.style.display = 'none';
+  loveLetter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+closeLetterBtn.addEventListener('click', () => {
+  loveLetter.hidden = true;
+  revealBtn.style.display = 'inline-block';
+});
+
+
+/* ============================================================
+   7) COMPTEUR DU TEMPS PASSÉ ENSEMBLE (temps réel)
+   ============================================================ */
+function updateCounter() {
+  const now = new Date();
+  let diffMs = now - COUPLE_START;
+  if (diffMs < 0) diffMs = 0;
+
+  let years = now.getFullYear() - COUPLE_START.getFullYear();
+  let months = now.getMonth() - COUPLE_START.getMonth();
+  let days = now.getDate() - COUPLE_START.getDate();
+  let hours = now.getHours() - COUPLE_START.getHours();
+  let mins = now.getMinutes() - COUPLE_START.getMinutes();
+  let secs = now.getSeconds() - COUPLE_START.getSeconds();
+
+  if (secs < 0) { secs += 60; mins--; }
+  if (mins < 0) { mins += 60; hours--; }
+  if (hours < 0) { hours += 24; days--; }
+  if (days < 0) {
+    const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+    days += prevMonth.getDate();
+    months--;
+  }
+  if (months < 0) { months += 12; years--; }
+
+  document.getElementById('c-years').textContent = years;
+  document.getElementById('c-months').textContent = months;
+  document.getElementById('c-days').textContent = days;
+  document.getElementById('c-hours').textContent = hours;
+  document.getElementById('c-mins').textContent = mins;
+  document.getElementById('c-secs').textContent = secs;
+
+  // Bannière anniversaire le 30 du mois
+  const banner = document.getElementById('anniversary-banner');
+  banner.hidden = now.getDate() !== 30;
+}
+
+updateCounter();
+setInterval(updateCounter, 1000);
+
+/* ============================================================
+   8) NOTIFICATION "TOAST" — message personnalisé selon le jour
+      (s'affiche à l'ouverture de la page, et signale le 30 du mois)
+   ============================================================ */
+function showToast(message) {
+  const toast = document.getElementById('notif-toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 6000);
+}
+
+window.addEventListener('load', () => {
+  const today = new Date();
+  setTimeout(() => {
+    if (today.getDate() === 30) {
+      showToast(`🎉 Aujourd'hui, c'est notre anniversaire de couple ! Joyeux mois ensemble, ${HER_NAME} 💕`);
+    } else {
+      showToast(`💌 ${HIS_NAME} pense à toi aujourd'hui : "${getDailyMessage()}"`);
+    }
+  }, 900);
+});
+
+/* ============================================================
+   9) NOTIFICATIONS NAVIGATEUR (optionnel, vraies notifs système)
+      Fonctionne seulement si la page reste ouverte/en arrière-plan
+      et que l'utilisateur autorise les notifications.
+   ============================================================ */
+function tryBrowserNotification() {
+  if (!("Notification" in window)) return;
+  if (Notification.permission === "granted") {
+    sendBrowserNotification();
+  } else if (Notification.permission !== "denied") {
+    Notification.requestPermission().then(perm => {
+      if (perm === "granted") sendBrowserNotification();
+    });
+  }
+}
+
+function sendBrowserNotification() {
+  const today = new Date();
+  const isAnniversary = today.getDate() === 30;
+  new Notification(isAnniversary ? "🎉 Anniversaire de couple !" : "💌 Message du jour", {
+    body: isAnniversary
+      ? `Joyeux anniversaire de couple, ${HER_NAME} !`
+      : getDailyMessage(),
+    icon: "https://em-content.zobj.net/source/microsoft-teams/363/sparkling-heart_1f496.png"
+  });
+}
+
+// Décommente la ligne suivante si tu veux demander la permission de notif au chargement :
+tryBrowserNotification();
+
+/* ============================================================
+   10) PARTICULES FLOTTANTES (cœurs / pétales)
+   ============================================================ */
+(function initParticles() {
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  const symbols = ['🌸', '💗', '✦', '🌙'];
+  let particles = [];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function spawn() {
+    if (particles.length > 22) return;
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: -30,
+      size: Math.random() * 14 + 12,
+      speedY: Math.random() * 0.5 + 0.35,
+      drift: Math.random() * 0.6 - 0.3,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.02,
+      symbol: symbols[Math.floor(Math.random() * symbols.length)],
+      opacity: Math.random() * 0.35 + 0.25
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+      p.y += p.speedY;
+      p.x += p.drift;
+      p.angle += p.spin;
+      ctx.save();
+      ctx.globalAlpha = p.opacity;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.font = `${p.size}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(p.symbol, 0, 0);
+      ctx.restore();
+    });
+    particles = particles.filter(p => p.y < canvas.height + 40);
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  if (!reduceMotion) {
+    setInterval(spawn, 1400);
+    draw();
+  }
+})();
+
+/* ============================================================
+   11) MUSIQUE D'AMBIANCE (générée en JS, aucun fichier requis)
+   ============================================================ */
+let audioCtx = null;
+let musicPlaying = false;
+let musicNodes = [];
+let musicScheduler = null;
+
+function startAmbientMusic() {
+  if (musicPlaying) return;
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+
+  musicPlaying = true;
+
+  const masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.05;
+  masterGain.connect(audioCtx.destination);
+  musicNodes.push(masterGain);
+
+  // Nappe douce en fond (pad)
+  const padFreqs = [196.0, 246.94, 293.66]; // G3, B3, D4 — accord doux
+  padFreqs.forEach((freq, i) => {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.value = 0.0;
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start();
+    gain.gain.linearRampToValueAtTime(0.5 - i * 0.1, audioCtx.currentTime + 2.5);
+    musicNodes.push(osc, gain);
+  });
+
+  // Petite mélodie de clochettes aléatoire, espacée
+  const melodyNotes = [392.00, 440.00, 493.88, 523.25, 587.33, 659.25];
+  function playNote() {
+    if (!musicPlaying) return;
+    const freq = melodyNotes[Math.floor(Math.random() * melodyNotes.length)];
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.value = freq;
+    gain.gain.value = 0;
+    osc.connect(gain);
+    gain.connect(masterGain);
+    const now = audioCtx.currentTime;
+    gain.gain.linearRampToValueAtTime(0.35, now + 0.15);
+    gain.gain.linearRampToValueAtTime(0, now + 1.8);
+    osc.start(now);
+    osc.stop(now + 2);
+  }
+
+  musicScheduler = setInterval(playNote, 2600);
+}
+
+function stopAmbientMusic() {
+  musicPlaying = false;
+  if (musicScheduler) clearInterval(musicScheduler);
+  musicNodes.forEach(node => {
+    try {
+      if (node.gain) node.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.6);
+      if (node.stop) setTimeout(() => node.stop(), 700);
+    } catch (e) {}
+  });
+  musicNodes = [];
+}
+
+const musicToggle = document.getElementById('music-toggle');
+musicToggle.addEventListener('click', () => {
+  if (musicPlaying) {
+    stopAmbientMusic();
+    musicToggle.classList.remove('playing');
+  } else {
+    startAmbientMusic();
+    musicToggle.classList.add('playing');
+  }
+});
+
+/* ============================================================
+   12) RAISONS DE T'AIMER — CALENDRIER (12 mois x jours du mois)
+   ============================================================ */
+const MONTH_NAMES = ["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+
+const defaultReasonTemplates = [
+  "Parce que ton rire est mon son préféré au monde.",
+  "Parce que tu crois en moi même quand j'en doute.",
+  "Parce que tu es douce sans jamais être fade.",
+  "Parce que nos conversations ne s'épuisent jamais.",
+  "Parce que tu sais me calmer juste avec ta voix.",
+  "Parce que tu es belle même au réveil, les cheveux en bataille.",
+  "Parce que tu me pousses à devenir une meilleure version de moi-même.",
+  "Parce que ta patience avec moi est sans limite.",
+  "Parce que tu sais transformer un mauvais jour en bon souvenir.",
+  "Parce que ta présence me suffit, sans rien d'autre.",
+  "Parce que tu danses même quand il n'y a pas de musique.",
+  "Parce que ton regard me rassure plus que des mots.",
+  "Parce que tu prends soin de moi sans jamais rien attendre en retour.",
+  "Parce que chaque souvenir avec toi est devenu précieux.",
+  "Parce que tu es exactement la personne que j'espérais trouver.",
+  "Parce que ton sourire efface mes pires journées.",
+  "Parce que tu es la dernière personne à qui je veux dire bonne nuit.",
+  "Parce que tu es la première à qui je veux dire bonjour.",
+  "Parce que tu rends les petits moments inoubliables.",
+  "Parce que ton énergie est contagieuse.",
+  "Parce que tu m'écoutes vraiment, pas juste par politesse.",
+  "Parce que tu es toi, sans filtre, et c'est exactement ce que j'aime.",
+  "Parce que tu sais me faire rire même quand je boude.",
+  "Parce que tu es la définition même de la douceur.",
+  "Parce que tu m'inspires à être plus patient.",
+  "Parce que tu n'as jamais peur d'être toi-même avec moi.",
+  "Parce que tu es mon refuge préféré.",
+  "Parce que tu rends notre quotidien spécial.",
+  "Parce que je n'ai jamais douté de nous grâce à toi.",
+  "Parce que tu es la plus belle chose qui me soit arrivée.",
+  "Parce qu'avec toi, chaque jour a un sens particulier."
+];
+
+function daysInMonth(monthIndex0, year) {
+  return new Date(year, monthIndex0 + 1, 0).getDate();
+}
+
+function getReasonText(monthIndex0, day) {
+  const idx = (monthIndex0 * 31 + (day - 1)) % defaultReasonTemplates.length;
+  return defaultReasonTemplates[idx];
+}
+
+let reasonsOverrides = {}; // { "monthIndex-day": "texte personnalisé" }
+
+async function loadReasonsOverrides() {
+  try {
+    const rows = await sbSelect('reasons_overrides', 'select=month_index,day,text');
+    reasonsOverrides = {};
+    rows.forEach(r => {
+      reasonsOverrides[`${r.month_index}-${r.day}`] = r.text;
+    });
+  } catch (e) {
+    console.error(e);
+    reasonsOverrides = {};
+  }
+}
+
+function getReason(monthIndex0, day) {
+  const key = `${monthIndex0}-${day}`;
+  return reasonsOverrides[key] || getReasonText(monthIndex0, day);
+}
+
+const monthsGrid = document.getElementById('months-grid');
+const reasonsMonthsView = document.getElementById('reasons-months-view');
+const reasonsDaysView = document.getElementById('reasons-days-view');
+const reasonsGridEl = document.getElementById('reasons-grid');
+const daysViewTitle = document.getElementById('days-view-title');
+
+function isDayUnlocked(monthIndex0, day) {
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  // Déverrouillé si le mois est antérieur au mois actuel,
+  // ou si même mois et jour <= jour actuel.
+  if (monthIndex0 < now.getMonth()) return true;
+  if (monthIndex0 === now.getMonth() && day <= now.getDate()) return true;
+  return false;
+}
+
+function renderMonthsGrid() {
+  const now = new Date();
+  monthsGrid.innerHTML = '';
+  MONTH_NAMES.forEach((name, i) => {
+    const totalDays = daysInMonth(i, now.getFullYear());
+    let unlockedCount = 0;
+    for (let d = 1; d <= totalDays; d++) {
+      if (isDayUnlocked(i, d)) unlockedCount++;
+    }
+    const card = document.createElement('div');
+    card.className = 'month-card' + (i === now.getMonth() ? ' month-active' : '');
+    card.innerHTML = `
+      <p class="month-name">${name}</p>
+      <p class="month-progress">${unlockedCount} / ${totalDays} jours ouverts</p>
+    `;
+    card.addEventListener('click', () => openMonth(i));
+    monthsGrid.appendChild(card);
+  });
+}
+
+function openMonth(monthIndex0) {
+  const now = new Date();
+  const totalDays = daysInMonth(monthIndex0, now.getFullYear());
+  daysViewTitle.textContent = MONTH_NAMES[monthIndex0];
+  reasonsGridEl.innerHTML = '';
+
+  for (let d = 1; d <= totalDays; d++) {
+    const unlocked = isDayUnlocked(monthIndex0, d);
+    const isToday = monthIndex0 === now.getMonth() && d === now.getDate();
+    const card = document.createElement('div');
+    card.className = 'reason-card' + (unlocked ? '' : ' locked') + (isToday ? ' today' : '');
+
+    const frontInner = unlocked
+      ? `<span class="reason-num">${String(d).padStart(2, '0')}</span><span class="reason-heart">♡</span>`
+      : `<span class="reason-num">${String(d).padStart(2, '0')}</span><span class="reason-heart">🔒</span>`;
+
+    card.innerHTML = `
+      <div class="reason-card-inner">
+        <div class="reason-face reason-front">${frontInner}</div>
+        <div class="reason-face reason-back">${unlocked ? getReason(monthIndex0, d) : ''}</div>
+      </div>
+    `;
+
+    if (unlocked) {
+      card.addEventListener('click', () => card.classList.toggle('flipped'));
+    }
+
+    reasonsGridEl.appendChild(card);
+  }
+
+  reasonsMonthsView.hidden = true;
+  reasonsDaysView.hidden = false;
+}
+
+document.getElementById('back-to-months').addEventListener('click', () => {
+  reasonsDaysView.hidden = true;
+  reasonsMonthsView.hidden = false;
+  renderMonthsGrid();
+});
+
+/* ============================================================
+   13) TIMELINE — moments clés (à personnaliser librement)
+   ============================================================ */
+const timelineEvents = [
+  { date: "15 mai 2026", title: "Notre tout premier Date", desc: "Le premier chapitre d'une belle histoire, écrit un certain vendredi 15 mai 2026. Un moment suspendu dans le temps, rempli de rires et de complicité. 🤍" },
+  { date: "Quelques jours plus tard - le 30 mai 2026", title: "Notre première sortie marquante", desc: "Quelques jours après notre rencontre, ce 30 mai 2026 est devenu le jour où tout a basculé. Notre première vraie sortie, mais surtout le moment magique où nous avons décidé d'écrire notre histoire ensemble. Officiellement nous, officiellement ensemble. ❤️" },
+ {  date: "Mi-juin 2026", title : "Un moment rien qu'à nous", desc: "Quand je repense à ce moment précis [ex: notre balade, cette chanson écoutée ensemble, ce message reçu], je ne peux pas m'empêcher de sourire. Un souvenir gravé qui me rappelle la chance que j'ai de t'avoir." },
+  { date: "Aujourd'hui", title: "Et la suite continue...", desc: "Chaque jour ajoute une nouvelle ligne à cette frise. On continue à l'écrire ensemble." }
+];
+
+const timelineContainer = document.getElementById('timeline-container');
+timelineEvents.forEach(ev => {
+  const item = document.createElement('div');
+  item.className = 'timeline-item';
+  item.innerHTML = `
+    <span class="timeline-dot"></span>
+    <p class="timeline-date">${ev.date}</p>
+    <p class="timeline-title">${ev.title}</p>
+    <p class="timeline-desc">${ev.desc}</p>
+  `;
+  timelineContainer.appendChild(item);
+});
+
+
+/* ============================================================
+   15) SURPRISE DU JOUR — tirage aléatoire
+   ============================================================ */
+const surprises = [
+  { emoji: "💌", text: "Aujourd'hui, je t'offre un compliment gratuit : tu es magnifique, même sans effort." },
+  { emoji: "🎯", text: "Petit défi : envoie-moi ton emoji préféré du moment, juste pour le fun." },
+  { emoji: "🌙", text: "Ce soir, pense à un souvenir qui te fait sourire avec moi, et raconte-le-moi." },
+  { emoji: "☕", text: "Surprise : tu mérites une pause aujourd'hui. Offre-toi 10 minutes pour toi." },
+  { emoji: "🎶", text: "Mission du jour : écoute une chanson qui te fait penser à nous." },
+  { emoji: "💭", text: "Dis-moi la première chose à laquelle tu penses en lisant ce message." },
+  { emoji: "🫶", text: "Aujourd'hui, accorde-toi le droit d'être fière de toi. Tu le mérites." },
+  { emoji: "✨", text: "Petit rappel : tu es exactement là où tu dois être, avec qui tu dois être." }
+];
+
+const surpriseBox = document.getElementById('surprise-box');
+const surpriseResult = document.getElementById('surprise-result');
+const surpriseAgainBtn = document.getElementById('surprise-again');
+
+function drawSurprise() {
+  const pick = surprises[Math.floor(Math.random() * surprises.length)];
+  surpriseResult.innerHTML = `
+    <div class="surprise-result-emoji">${pick.emoji}</div>
+    <p class="surprise-result-text">${pick.text}</p>
+  `;
+  surpriseResult.hidden = false;
+  surpriseBox.hidden = true;
+  surpriseAgainBtn.hidden = false;
+}
+
+surpriseBox.addEventListener('click', drawSurprise);
+surpriseAgainBtn.addEventListener('click', () => {
+  surpriseResult.hidden = true;
+  surpriseBox.hidden = false;
+  surpriseAgainBtn.hidden = true;
+});
+
+/* ============================================================
+   16) INITIALISATION DU CALENDRIER DE RAISONS
+   ============================================================ */
+(async function initReasonsCalendar() {
+  await loadReasonsOverrides();
+  renderMonthsGrid();
+})();
+
+/* ============================================================
+   17) ESPACE ADMIN — mot de passe, gestion raisons & photos
+   ============================================================ */
+const ADMIN_PASSWORD = "300526admin"; // Modifie ce mot de passe si tu veux
+
+const adminTrigger = document.getElementById('admin-trigger');
+const adminLock = document.getElementById('admin-lock');
+const adminPanel = document.getElementById('admin-panel');
+const adminPasswordInput = document.getElementById('admin-password-input');
+const adminPasswordError = document.getElementById('admin-password-error');
+
+let adminClickCount = 0;
+let adminClickTimer = null;
+
+adminTrigger.addEventListener('click', () => {
+  adminClickCount++;
+  clearTimeout(adminClickTimer);
+  adminClickTimer = setTimeout(() => { adminClickCount = 0; }, 900);
+
+  if (adminClickCount >= 3) {
+    adminClickCount = 0;
+    openAdminGate();
+  }
+});
+
+function openAdminGate() {
+  navButtons.forEach(b => b.classList.remove('active'));
+  pages.forEach(p => p.classList.remove('active'));
+  document.getElementById('page-admin').classList.add('active');
+  adminLock.hidden = false;
+  adminPanel.hidden = true;
+  adminPasswordInput.value = '';
+  adminPasswordError.hidden = true;
+  setTimeout(() => adminPasswordInput.focus(), 200);
+}
+
+function checkAdminPassword() {
+  if (adminPasswordInput.value === ADMIN_PASSWORD) {
+    adminPasswordError.hidden = true;
+    adminLock.hidden = true;
+    adminPanel.hidden = false;
+    initAdminPanel();
+  } else {
+    adminPasswordError.hidden = false;
+  }
+}
+
+document.getElementById('admin-password-submit').addEventListener('click', checkAdminPassword);
+adminPasswordInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') checkAdminPassword();
+});
+
+document.getElementById('admin-logout').addEventListener('click', () => {
+  adminPanel.hidden = true;
+  adminLock.hidden = false;
+  navButtons.forEach(b => b.classList.remove('active'));
+  pages.forEach(p => p.classList.remove('active'));
+  document.querySelector('[data-page="home"]').classList.add('active');
+  pageHome.classList.add('active');
+});
+
+// --- Onglets admin ---
+document.querySelectorAll('.admin-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.adminTab).classList.add('active');
+  });
+});
+
+// --- Onglet 1 : gestion des raisons par jour ---
+const adminMonthSelect = document.getElementById('admin-month-select');
+const adminDaysList = document.getElementById('admin-days-list');
+
+function initAdminPanel() {
+  if (adminMonthSelect.options.length === 0) {
+    MONTH_NAMES.forEach((name, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = name;
+      adminMonthSelect.appendChild(opt);
+    });
+    adminMonthSelect.value = new Date().getMonth();
+    adminMonthSelect.addEventListener('change', renderAdminDaysList);
+  }
+  renderAdminDaysList();
+  renderAdminPhotosList();
+}
+
+function renderAdminDaysList() {
+  const monthIndex0 = parseInt(adminMonthSelect.value);
+  const totalDays = daysInMonth(monthIndex0, new Date().getFullYear());
+  adminDaysList.innerHTML = '';
+
+  for (let d = 1; d <= totalDays; d++) {
+    const row = document.createElement('div');
+    row.className = 'admin-day-row';
+    row.innerHTML = `
+      <span class="admin-day-num">${String(d).padStart(2, '0')}</span>
+      <input type="text" class="admin-day-text" value="${escapeHtml(getReason(monthIndex0, d))}" data-month="${monthIndex0}" data-day="${d}">
+    `;
+    adminDaysList.appendChild(row);
+  }
+
+  adminDaysList.querySelectorAll('.admin-day-text').forEach(input => {
+    input.addEventListener('change', async () => {
+      const m = parseInt(input.dataset.month);
+      const d = parseInt(input.dataset.day);
+      const key = `${m}-${d}`;
+      reasonsOverrides[key] = input.value;
+      try {
+        await sbUpsert('reasons_overrides', { month_index: m, day: d, text: input.value }, 'month_index,day');
+      } catch (e) {
+        console.error(e);
+      }
+    });
+  });
+}
+
+// --- Onglet 2 : gestion des photos (upload + suppression via Supabase) ---
+const adminPhotoFile = document.getElementById('admin-photo-file');
+const adminPhotoCaption = document.getElementById('admin-photo-caption');
+const adminPhotoSubmit = document.getElementById('admin-photo-submit');
+const adminPhotoStatus = document.getElementById('admin-photo-status');
+const adminPhotosList = document.getElementById('admin-photos-list');
+
+function sanitizeFileName(name) {
+  return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9.]/g, '_');
+}
+
+adminPhotoSubmit.addEventListener('click', async () => {
+  const file = adminPhotoFile.files[0];
+  if (!file) {
+    adminPhotoStatus.textContent = "Choisis d'abord un fichier image.";
+    adminPhotoStatus.hidden = false;
+    return;
+  }
+  if (file.size > 8 * 1024 * 1024) {
+    adminPhotoStatus.textContent = "Cette image est trop lourde (max ~8 Mo). Essaie une photo compressée.";
+    adminPhotoStatus.hidden = false;
+    return;
+  }
+
+  adminPhotoSubmit.disabled = true;
+  adminPhotoStatus.textContent = "Envoi de la photo...";
+  adminPhotoStatus.hidden = false;
+
+  try {
+    const path = `${Date.now()}_${sanitizeFileName(file.name)}`;
+    const publicUrl = await sbUploadFile(file, path);
+    await sbInsert('gallery_photos', {
+      url: publicUrl,
+      caption: adminPhotoCaption.value.trim()
+    });
+    adminPhotoStatus.textContent = "Photo ajoutée ! Elle est maintenant visible dans Souvenirs.";
+    adminPhotoFile.value = '';
+    adminPhotoCaption.value = '';
+    renderAdminPhotosList();
+    renderGallery();
+  } catch (e) {
+    console.error(e);
+    adminPhotoStatus.textContent = "Erreur lors de l'envoi. Réessaie avec une image plus légère.";
+  }
+  adminPhotoSubmit.disabled = false;
+  setTimeout(() => { adminPhotoStatus.hidden = true; }, 4000);
+});
+
+async function renderAdminPhotosList() {
+  const photos = await loadGalleryPhotos();
+  adminPhotosList.innerHTML = '';
+  photos.forEach(photo => {
+    const thumb = document.createElement('div');
+    thumb.className = 'admin-photo-thumb';
+    thumb.innerHTML = `
+      <img src="${photo.data}" alt="">
+      <button class="admin-photo-delete" data-id="${photo.id}">✕</button>
+    `;
+    adminPhotosList.appendChild(thumb);
+  });
+
+  adminPhotosList.querySelectorAll('.admin-photo-delete').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try {
+        await sbDelete('gallery_photos', `id=eq.${btn.dataset.id}`);
+        renderAdminPhotosList();
+        renderGallery();
+      } catch (e) {
+        console.error(e);
+      }
+    });
+  });
+}
+
+
+
+</script>
+
+</body>
+</html>
